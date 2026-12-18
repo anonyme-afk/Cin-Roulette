@@ -1,0 +1,729 @@
+<!doctype html>
+<!--
+  CinéRoulette — roulette de films et séries, catalogue public Cinemeta.
+  Interface adaptée du template « Halide » de 8B : https://8b.com/templates/halide/
+  Source : https://github.com/8bsite/movie-theater-website-template
+  Copyright (c) 2026 8B (https://8b.com/). MIT License : libre d'usage, il suffit de conserver cette notice.
+  Polices : TikTok Sans et Host Grotesk (Google Fonts, OFL). Icônes : Lucide (ISC).
+-->
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CinéRoulette · Un film au hasard, choisi pour vous</title>
+    <meta
+      name="description"
+      content="Choisissez un genre, un catalogue ou une note, puis laissez la roulette tirer au sort un film ou une série dans le catalogue public Cinemeta."
+    />
+    <meta name="generator" content="8B Templates (Halide)" />
+    <meta name="theme-color" content="#121214" />
+    <meta property="og:title" content="CinéRoulette" />
+    <meta property="og:description" content="Qu'est-ce qu'on regarde ce soir ? Laissez le hasard choisir." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://images.metahub.space" />
+    <link rel="preconnect" href="https://v3-cinemeta.strem.io" crossorigin />
+    <link rel="stylesheet" href="assets/styles.css" />
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" class="sr-only" aria-hidden="true" focusable="false">
+    <symbol id="i-dices" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect width="12" height="12" x="2" y="10" rx="2" ry="2" />
+      <path d="m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6" />
+      <path d="M6 18h.01" />
+      <path d="M10 14h.01" />
+      <path d="M15 6h.01" />
+      <path d="M18 9h.01" />
+      </g>
+    </symbol>
+    <symbol id="i-film" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect width="18" height="18" x="3" y="3" rx="2" />
+      <path d="M7 3v18" />
+      <path d="M3 7.5h4" />
+      <path d="M3 12h18" />
+      <path d="M3 16.5h4" />
+      <path d="M17 3v18" />
+      <path d="M17 7.5h4" />
+      <path d="M17 16.5h4" />
+      </g>
+    </symbol>
+    <symbol id="i-tv" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m17 2-5 5-5-5" />
+      <rect width="20" height="15" x="2" y="7" rx="2" />
+      </g>
+    </symbol>
+    <symbol id="i-star" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z" />
+      </g>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10" />
+      <path d="M12 6v6l4 2" />
+      </g>
+    </symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8 2v3" />
+      <path d="M16 2v3" />
+      <rect x="3" y="3" width="18" height="18" rx="2" />
+      <path d="M3 9h18" />
+      </g>
+    </symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z" />
+      </g>
+    </symbol>
+    <symbol id="i-bookmark-check" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z" />
+      <path d="m9 10 2 2 4-4" />
+      </g>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 6 9 17l-5-5" />
+      </g>
+    </symbol>
+    <symbol id="i-x" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 6 6 18" />
+      <path d="m6 6 12 12" />
+      </g>
+    </symbol>
+    <symbol id="i-external-link" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M15 3h6v6" />
+      <path d="M10 14 21 3" />
+      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+      </g>
+    </symbol>
+    <symbol id="i-circle-play" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" />
+      <circle cx="12" cy="12" r="10" />
+      </g>
+    </symbol>
+    <symbol id="i-play" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" />
+      </g>
+    </symbol>
+    <symbol id="i-rotate-ccw" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+      <path d="M3 3v5h5" />
+      </g>
+    </symbol>
+    <symbol id="i-history" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+      <path d="M3 3v5h5" />
+      <path d="M12 7v5l4 2" />
+      </g>
+    </symbol>
+    <symbol id="i-trash-2" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10 11v6" />
+      <path d="M14 11v6" />
+      <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+      <path d="M3 6h18" />
+      <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+      </g>
+    </symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+      <path d="M20 2v4" />
+      <path d="M22 4h-4" />
+      <circle cx="4" cy="20" r="2" />
+      </g>
+    </symbol>
+    <symbol id="i-sliders-horizontal" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10 5H3" />
+      <path d="M12 19H3" />
+      <path d="M14 3v4" />
+      <path d="M16 17v4" />
+      <path d="M21 12h-9" />
+      <path d="M21 19h-5" />
+      <path d="M21 5h-7" />
+      <path d="M8 10v4" />
+      <path d="M8 12H3" />
+      </g>
+    </symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m6 9 6 6 6-6" />
+      </g>
+    </symbol>
+    <symbol id="i-chevron-up" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m18 15-6-6-6 6" />
+      </g>
+    </symbol>
+    <symbol id="i-list-video" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 5H3" />
+      <path d="M10 12H3" />
+      <path d="M10 19H3" />
+      <path d="M15 12.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997a1 1 0 0 1-1.517-.86z" />
+      </g>
+    </symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />
+      <circle cx="12" cy="12" r="3" />
+      </g>
+    </symbol>
+    <symbol id="i-info" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10" />
+      <path d="M12 16v-4" />
+      <path d="M12 8h.01" />
+      </g>
+    </symbol>
+    <symbol id="i-circle-alert" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10" />
+      <line x1="12" x2="12" y1="8" y2="12" />
+      <line x1="12" x2="12.01" y1="16" y2="16" />
+      </g>
+    </symbol>
+    <symbol id="i-loader-circle" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 12a9 9 0 1 1-6.219-8.56" />
+      </g>
+    </symbol>
+    <symbol id="i-clapperboard" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m12.296 3.464 3.02 3.956" />
+      <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z" />
+      <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+      <path d="m6.18 5.276 3.1 3.899" />
+      </g>
+    </symbol>
+    <symbol id="i-ticket" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" />
+      <path d="M13 5v2" />
+      <path d="M13 17v2" />
+      <path d="M13 11v2" />
+      </g>
+    </symbol>
+    <symbol id="i-popcorn" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 8a2 2 0 0 0 0-4 2 2 0 0 0-4 0 2 2 0 0 0-4 0 2 2 0 0 0-4 0 2 2 0 0 0 0 4" />
+      <path d="M10 22 9 8" />
+      <path d="m14 22 1-14" />
+      <path d="M20 8c.5 0 .9.4.8 1l-2.6 12c-.1.5-.7 1-1.2 1H7c-.6 0-1.1-.4-1.2-1L3.2 9c-.1-.6.3-1 .8-1Z" />
+      </g>
+    </symbol>
+    <symbol id="i-monitor-play" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M15.033 9.44a.647.647 0 0 1 0 1.12l-4.065 2.352a.645.645 0 0 1-.968-.56V7.648a.645.645 0 0 1 .967-.56z" />
+      <path d="M12 17v4" />
+      <path d="M8 21h8" />
+      <rect x="2" y="3" width="20" height="14" rx="2" />
+      </g>
+    </symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+      </g>
+    </symbol>
+    <symbol id="i-link-2" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 17H7A5 5 0 0 1 7 7h2" />
+      <path d="M15 7h2a5 5 0 1 1 0 10h-2" />
+      <line x1="8" x2="16" y1="12" y2="12" />
+      </g>
+    </symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 12h14" />
+      <path d="m12 5 7 7-7 7" />
+      </g>
+    </symbol>
+    <symbol id="i-circle-check" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10" />
+      <path d="m16 9-5.5 5.5L8 12" />
+      </g>
+    </symbol>
+    <symbol id="i-users" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+      <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+      <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+      <circle cx="9" cy="7" r="4" />
+      </g>
+    </symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m18 14 4 4-4 4" />
+      <path d="m18 2 4 4-4 4" />
+      <path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22" />
+      <path d="M2 6h1.972a4 4 0 0 1 3.6 2.2" />
+      <path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45" />
+      </g>
+    </symbol>
+    <symbol id="i-trending-up" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M16 7h6v6" />
+      <path d="m22 7-8.5 8.5-5-5L2 17" />
+      </g>
+    </symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4" />
+      </g>
+    </symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" />
+      </g>
+    </symbol>
+    <symbol id="i-list-filter" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2 5h20" />
+      <path d="M6 12h12" />
+      <path d="M9 19h6" />
+      </g>
+    </symbol>
+  </svg>
+
+    <header id="site-nav" data-8b-section="navigation">
+      <div class="nav__bar">
+        <a class="nav__mark" href="#opening" aria-label="CinéRoulette, retour à la séance">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><polygon fill="currentColor" points="20.0,1.0 22.9,13.0 33.4,6.6 27.0,17.1 39.0,20.0 27.0,22.9 33.4,33.4 22.9,27.0 20.0,39.0 17.1,27.0 6.6,33.4 13.0,22.9 1.0,20.0 13.0,17.1 6.6,6.6 17.1,13.0"/></svg>
+          <span class="nav__word">CinéRoulette</span>
+        </a>
+        <nav class="nav__links" aria-label="Sections">
+          <a class="m-link-2" href="#opening">La séance</a>
+          <a class="m-link-2" href="#criteres">Vos critères</a>
+          <a class="m-link-2" href="#tirages">Tirages</a>
+        </nav>
+        <div class="nav__tools">
+          <button class="nav__list" id="openListBtn" type="button" data-open-list="watchlist" aria-haspopup="dialog">
+            <span class="nav__label">Ma liste</span>
+            <span class="nav__count" id="watchlistBadge" hidden>0</span>
+          </button>
+          <button class="nav__list" id="openSeenBtn" type="button" data-open-list="seen" aria-haspopup="dialog">
+            <span class="nav__label">Déjà vus</span>
+            <span class="nav__count" id="seenBadge" hidden>0</span>
+          </button>
+          <button class="m-btn nav__cta" id="navDrawBtn" type="button" data-draw>
+            <svg class="m-icon m-icon--sm" aria-hidden="true"><use href="#i-dices"></use></svg>
+            <span class="m-btn__label">Lancer la roulette</span>
+          </button>
+          <button class="m-icon-btn nav__menu" id="navMenuBtn" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navMenu">
+            <svg viewBox="0 0 24 24" class="m-icon" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="nav__overlay" id="navMenu" hidden>
+        <div class="nav__overlay-top">
+          <span class="nav__word">CinéRoulette</span>
+          <button class="m-icon-btn" id="navMenuClose" type="button" aria-label="Fermer le menu">
+            <svg class="m-icon" aria-hidden="true"><use href="#i-x"></use></svg>
+          </button>
+        </div>
+        <nav class="nav__overlay-links" aria-label="Menu">
+          <a href="#opening" data-nav-link>La séance</a>
+          <a href="#criteres" data-nav-link>Vos critères</a>
+          <a href="#tirages" data-nav-link>Tirages</a>
+          <button type="button" data-open-list="watchlist">Ma liste</button>
+          <button type="button" data-open-list="seen">Déjà vus</button>
+        </nav>
+        <button class="m-btn" id="navDrawBtn2" type="button" data-draw>
+          <svg class="m-icon m-icon--sm" aria-hidden="true"><use href="#i-dices"></use></svg>
+          <span class="m-btn__label">Lancer la roulette</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Ouverture : la séance de ce soir (titre, affiche, tuiles, fiche) -->
+      <section id="opening" data-8b-section="opening" data-state="idle" aria-label="La séance de ce soir">
+        <div class="opening__tonight">
+          <div class="opening__head">
+            <h1 class="m-text-2 opening__title" id="openingTitle">Qu'est-ce qu'on regarde ce soir ?</h1>
+            <ul class="opening__meta m-text-5" id="openingMeta" aria-label="Résumé"></ul>
+          </div>
+
+          <div class="opening__stage">
+            <div class="m-window opening__screen" id="openingScreen">
+              <div class="m-window__pane">
+                <img id="openingBackdrop" alt="" hidden />
+                <div class="opening__placeholder" id="openingPlaceholder">
+                  <span class="opening__placeholder-q" aria-hidden="true">?</span>
+                  <p class="m-text-5">Votre prochain film apparaît ici. Réglez vos critères, puis lancez la roulette.</p>
+                </div>
+              </div>
+              <span class="opening__type" id="openingType" hidden>Film</span>
+            </div>
+
+            <div class="m-window opening__poster" id="openingPosterWrap" hidden>
+              <div class="m-window__pane">
+                <img id="openingPoster" alt="" />
+              </div>
+            </div>
+
+            <div class="opening__loader" id="openingLoader" hidden>
+              <p class="m-text-4" id="openingLoaderText">Exploration du catalogue Cinemeta…</p>
+              <span class="opening__loader-bar" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <div class="opening__tonight-tiles">
+            <div class="m-surface-2 opening__tile">
+              <p class="m-text-4" id="tileRatingMain">Gratuit</p>
+              <p class="m-text-5" id="tileRatingSub">Sans compte, sans pub</p>
+            </div>
+            <div class="m-surface opening__tile">
+              <p class="m-text-4" id="tileInfoMain">Cinemeta</p>
+              <p class="m-text-5" id="tileInfoSub">Catalogue public, films et séries</p>
+            </div>
+            <div class="m-surface-4 opening__tile opening__book">
+              <div>
+                <p class="m-text-4" id="tileCtaMain">Prêt à tirer ?</p>
+                <p class="m-text-5" id="tileCtaSub">La roulette choisit pour vous</p>
+              </div>
+              <button class="m-btn-2" id="rerollBtn" type="button" data-draw>
+                <svg class="m-icon m-icon--sm" aria-hidden="true"><use href="#i-dices"></use></svg>
+                <span class="m-btn-2__label" id="rerollLabel">Lancer la roulette</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="opening__details m-surface-3" id="openingDetails" hidden>
+            <p class="opening__desc m-text" id="resultDesc"></p>
+            <dl class="opening__credits m-text-5" id="resultCredits"></dl>
+            <div class="opening__actions">
+              <button class="m-btn" id="trailerBtn" type="button" hidden>
+                <svg class="m-icon m-icon--sm" aria-hidden="true"><use href="#i-circle-play"></use></svg>
+                <span class="m-btn__label">Bande-annonce</span>
+              </button>
+              <a class="m-pill" id="imdbLink" href="#" target="_blank" rel="noopener noreferrer">
+                <svg class="m-icon m-icon--sm" aria-hidden="true"><use href="#i-external-link"></use></svg>
+                Fiche IMDb
+              </a>
+              <button class="m-pill" id="watchlistBtn" type="button" aria-pressed="false">
+                <svg class="m-icon m-icon--sm" aria-hidden="true"><use href="#i-bookmark"></use></svg>
+                <span id="watchlistBtnLabel">À voir</span>
+              </button>
+              <button class="m-pill" id="seenBtn" type="button" aria-pressed="false">
+                <svg class="m-icon m-icon--sm" aria-hidden="true"><use href="#i-eye"></use></svg>
+                <span id="seenBtnLabel">Déjà vu</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="opening__status m-surface-3" id="statusBox" hidden>
+            <p class="m-text-7" id="statusText"></p>
+            <div class="opening__status-actions">
+              <button class="m-btn-2" id="retryBtn" type="button" data-draw>
+                <svg class="m-icon m-icon--sm" aria-hidden="true"><use href="#i-rotate-ccw"></use></svg>
+                <span class="m-btn-2__label">Réessayer</span>
+              </button>
+              <button class="m-btn-2" id="relaxFiltersBtn" type="button" hidden>
+                <svg class="m-icon m-icon--sm" aria-hidden="true"><use href="#i-rotate-ccw"></use></svg>
+                <span class="m-btn-2__label">Élargir les filtres</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Critères : filtres de la roulette -->
+      <section id="criteres" data-8b-section="criteres" aria-labelledby="criteresTitle">
+        <div class="criteres__head">
+          <h2 class="m-text-3" id="criteresTitle">Vos critères</h2>
+          <p class="m-text-7">
+            Type, catalogue, genres, note, durée : tout se règle ici. La roulette pioche ensuite dans
+            le catalogue public Cinemeta.
+          </p>
+        </div>
+        <div class="criteres__body">
+          <div class="m-window criteres__screen" aria-hidden="true">
+            <div class="criteres__pane m-window__pane">
+              <img id="criteresPoster" alt="" hidden />
+              <div class="criteres__ph" id="criteresPh">
+                <span>?</span>
+                <p class="m-text-5">L'affiche du tirage s'affiche ici</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="criteres__stack">
+            <div class="m-surface-3 criteres__tile">
+              <h3 class="m-text-4">Type</h3>
+              <div class="criteres__ctrl">
+                <div class="seg" id="typeGroup" role="radiogroup" aria-label="Type de titre">
+                  <button class="seg__btn" type="button" role="radio" aria-checked="true" data-type="movie">
+                    <svg class="m-icon m-icon--sm" aria-hidden="true"><use href="#i-film"></use></svg>
+                    Films
+                  </button>
+                  <button class="seg__btn" type="button" role="radio" aria-checked="false" data-type="series">
+                    <svg class="m-icon m-icon--sm" aria-hidden="true"><use href="#i-tv"></use></svg>
+                    Séries
+                  </button>
+                </div>
+                <p class="criteres__note m-text-5" id="typeNote">Films : 19 genres, du western au documentaire.</p>
+              </div>
+            </div>
+
+            <div class="m-surface-3 criteres__tile">
+              <h3 class="m-text-4">Catalogue</h3>
+              <div class="criteres__ctrl">
+                <div class="seg" id="catalogGroup" role="radiogroup" aria-label="Catalogue Cinemeta">
+                  <button class="seg__btn" type="button" role="radio" aria-checked="true" data-catalog="top">Populaires</button>
+                  <button class="seg__btn" type="button" role="radio" aria-checked="false" data-catalog="year">Nouveautés</button>
+                  <button class="seg__btn" type="button" role="radio" aria-checked="false" data-catalog="imdbRating">À la une</button>
+                </div>
+                <p class="criteres__note m-text-5" id="catalogNote">Les titres les plus populaires du moment.</p>
+              </div>
+            </div>
+
+            <div class="m-surface-3 criteres__tile">
+              <h3 class="m-text-4" id="genreLabel">Genres</h3>
+              <div class="criteres__ctrl">
+                <p class="criteres__note m-text-5" id="genreHint">Aucun sélectionné : tous les genres</p>
+                <div class="chips" id="genreChips" role="group" aria-labelledby="genreLabel"></div>
+                <div class="select-wrap" id="yearWrap" hidden>
+                  <select id="yearSelect" aria-label="Année de sortie"></select>
+                  <svg class="m-icon m-icon--sm" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+                </div>
+              </div>
+            </div>
+
+            <div class="m-surface-3 criteres__tile">
+              <h3 class="m-text-4">Affinage</h3>
+              <div class="criteres__ctrl criteres__refine">
+                <div class="field">
+                  <div class="field__row">
+                    <label for="minRating">Note IMDb</label>
+                    <output id="minRatingOut" for="minRating">Toutes</output>
+                  </div>
+                  <input type="range" id="minRating" min="0" max="9" step="0.5" value="0" />
+                </div>
+                <div class="field">
+                  <div class="field__row">
+                    <label for="minYear">Année minimale</label>
+                    <output id="minYearOut" for="minYear">Toutes</output>
+                  </div>
+                  <input type="range" id="minYear" min="1920" max="2026" step="1" value="1920" />
+                </div>
+                <div class="field">
+                  <div class="field__row">
+                    <label for="maxRuntime">Durée maximale</label>
+                  </div>
+                  <div class="select-wrap">
+                    <select id="maxRuntime">
+                      <option value="0">Peu importe</option>
+                      <option value="90">1 h 30 maximum</option>
+                      <option value="120">2 h maximum</option>
+                      <option value="150">2 h 30 maximum</option>
+                      <option value="180">3 h maximum</option>
+                    </select>
+                    <svg class="m-icon m-icon--sm" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+                  </div>
+                </div>
+                <div class="field field--switch">
+                  <label class="switch">
+                    <input type="checkbox" id="skipSeen" checked />
+                    <span class="switch__track" aria-hidden="true"></span>
+                    <span>Ignorer les titres déjà vus</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="m-surface-3 criteres__tile criteres__tile--actions">
+              <div class="criteres__ctrl criteres__actions">
+                <p class="criteres__pool m-text-5" id="poolInfo" aria-live="polite">Réserve prête dès le premier tirage.</p>
+                <button class="m-btn-2" id="resetFilters" type="button">
+                  <svg class="m-icon m-icon--sm" aria-hidden="true"><use href="#i-rotate-ccw"></use></svg>
+                  <span class="m-btn-2__label">Réinitialiser</span>
+                </button>
+                <button class="m-btn" id="critDrawBtn" type="button" data-draw>
+                  <svg class="m-icon m-icon--sm" aria-hidden="true"><use href="#i-dices"></use></svg>
+                  <span class="m-btn__label">Lancer la roulette</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tirages récents -->
+      <section id="tirages" data-8b-section="tirages" aria-labelledby="tiragesTitle" hidden>
+        <div class="tirages__head">
+          <h2 class="m-text-3" id="tiragesTitle">Tirages récents</h2>
+          <p class="m-text-7">
+            Chaque tirage est conservé ici. « Revoir » recharge la fiche dans la séance.
+          </p>
+        </div>
+        <ol class="tirages__notes" id="historyStrip"></ol>
+        <div class="tirages__more">
+          <button class="m-pill" type="button" data-open-list="watchlist">
+            <svg class="m-icon m-icon--sm" aria-hidden="true"><use href="#i-bookmark"></use></svg>
+            Ma liste · <span id="tiragesListCount">0</span>
+          </button>
+          <button class="m-pill" type="button" data-open-list="seen">
+            <svg class="m-icon m-icon--sm" aria-hidden="true"><use href="#i-eye"></use></svg>
+            Déjà vus · <span id="tiragesSeenCount">0</span>
+          </button>
+          <button class="m-btn-2" id="clearHistoryBtn" type="button">
+            <svg class="m-icon m-icon--sm" aria-hidden="true"><use href="#i-trash-2"></use></svg>
+            <span class="m-btn-2__label">Effacer l'historique</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Comment ça marche -->
+      <section id="comment" data-8b-section="comment" aria-labelledby="commentTitle">
+        <div class="m-perf comment__perf" aria-hidden="true"><i class="m-perf__track"></i></div>
+        <div class="comment__head">
+          <h2 class="m-text-3" id="commentTitle">Comment ça marche</h2>
+          <p class="m-text-7">
+            Trois étapes, zéro compte, zéro budget. Les données viennent de Cinemeta, l'addon public
+            de métadonnées.
+          </p>
+        </div>
+        <ol class="comment__steps">
+          <li class="m-surface-2 comment__step">
+            <div class="comment__step-top">
+              <span class="m-text-6">01</span>
+              <h3 class="m-text-4">Réglez vos envies</h3>
+            </div>
+            <p class="m-text-5">Films ou séries, un genre ou plusieurs, une note minimale, une durée maximale.</p>
+          </li>
+          <li class="m-surface comment__step">
+            <div class="comment__step-top">
+              <span class="m-text-6">02</span>
+              <h3 class="m-text-4">Lancez la roulette</h3>
+            </div>
+            <p class="m-text-5">La roulette explore le catalogue Cinemeta, filtre, puis tire un titre au hasard.</p>
+          </li>
+          <li class="m-surface-4 comment__step">
+            <div class="comment__step-top">
+              <span class="m-text-6">03</span>
+              <h3 class="m-text-4">Regardez</h3>
+            </div>
+            <p class="m-text-5">Affiche, synopsis, bande-annonce : tout y est. Gardez-le dans « À voir » ou marquez-le « Déjà vu ».</p>
+          </li>
+        </ol>
+      </section>
+    </main>
+
+    <footer id="footer" data-8b-section="footer">
+      <div class="m-perf footer__perf" aria-hidden="true"><i class="m-perf__track"></i></div>
+      <div class="footer__cols">
+        <nav class="footer__nav" aria-label="Pied de page">
+          <a class="m-link-2" href="#opening">La séance</a>
+          <a class="m-link-2" href="#criteres">Vos critères</a>
+          <a class="m-link-2" href="#tirages">Tirages</a>
+          <button class="m-link-2" type="button" data-open-list="watchlist">Ma liste</button>
+          <button class="m-link-2" type="button" data-open-list="seen">Déjà vus</button>
+        </nav>
+        <p class="footer__credits m-text-5">
+          Données et affiches : catalogue public
+          <a class="m-link-2" href="https://v3-cinemeta.strem.io/manifest.json" target="_blank" rel="noopener noreferrer">Cinemeta</a>
+          et Metahub. Icônes Lucide (ISC).<br />Template
+          <a class="m-link-2" href="https://8b.com/templates/halide/" target="_blank" rel="noopener noreferrer">Halide</a>
+          par <a class="m-link-2" href="https://8b.com/" target="_blank" rel="noopener noreferrer">8B</a> (MIT).
+        </p>
+        <ul class="m-pillrow footer__social">
+          <li class="m-pillrow__item m-text-6"><a class="m-link-2" href="#opening">Séance</a></li>
+          <li class="m-pillrow__sep" aria-hidden="true">//</li>
+          <li class="m-pillrow__item m-text-6"><a class="m-link-2" href="#criteres">Critères</a></li>
+          <li class="m-pillrow__sep" aria-hidden="true">//</li>
+          <li class="m-pillrow__item m-text-6"><a class="m-link-2" href="#tirages">Tirages</a></li>
+          <li class="m-pillrow__sep" aria-hidden="true">//</li>
+          <li class="m-pillrow__item m-text-6">
+            <a class="m-link-2" href="https://v3-cinemeta.strem.io/manifest.json" target="_blank" rel="noopener noreferrer">Cinemeta</a>
+          </li>
+        </ul>
+      </div>
+      <p class="footer__word" style="--len:12.4" aria-hidden="true">CinéRoulette</p>
+      <div class="footer__small m-text-5">
+        <p>
+          CinéRoulette, site indépendant, sans compte ni publicité. · Design :
+          <a class="m-link-2" href="https://8b.com/" target="_blank" rel="noopener noreferrer">8B</a>
+        </p>
+        <button class="m-link-2" type="button" id="backToTop">Retour en haut</button>
+      </div>
+    </footer>
+
+    <!-- Modale bande-annonce -->
+    <div class="modal" id="trailerModal" hidden>
+      <div class="modal__backdrop" data-close></div>
+      <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="trailerTitle">
+        <header class="modal__header">
+          <h2 class="modal__title m-text-4" id="trailerTitle">Bande-annonce</h2>
+          <button class="m-icon-btn" type="button" data-close aria-label="Fermer la bande-annonce">
+            <svg class="m-icon" aria-hidden="true"><use href="#i-x"></use></svg>
+          </button>
+        </header>
+        <div class="video-wrap">
+          <iframe
+            id="trailerFrame"
+            title="Lecture de la bande-annonce"
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+            allowfullscreen
+            referrerpolicy="strict-origin-when-cross-origin"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modale mes listes -->
+    <div class="modal" id="listModal" hidden>
+      <div class="modal__backdrop" data-close></div>
+      <div class="modal__panel modal__panel--list" role="dialog" aria-modal="true" aria-label="Ma sélection">
+        <header class="modal__header">
+          <div class="tabs" role="tablist" aria-label="Mes listes">
+            <button class="tab" id="tabWatchlist" type="button" role="tab" aria-selected="true" aria-controls="listBody">
+              <svg class="m-icon m-icon--sm" aria-hidden="true"><use href="#i-bookmark"></use></svg>
+              À voir
+              <span class="count" id="tabWatchlistCount">0</span>
+            </button>
+            <button class="tab" id="tabSeen" type="button" role="tab" aria-selected="false" aria-controls="listBody">
+              <svg class="m-icon m-icon--sm" aria-hidden="true"><use href="#i-eye"></use></svg>
+              Déjà vus
+              <span class="count" id="tabSeenCount">0</span>
+            </button>
+          </div>
+          <button class="m-icon-btn" type="button" data-close aria-label="Fermer la fenêtre">
+            <svg class="m-icon" aria-hidden="true"><use href="#i-x"></use></svg>
+          </button>
+        </header>
+        <div class="list-body" id="listBody" role="tabpanel"></div>
+      </div>
+    </div>
+
+    <!-- Roulette plein écran : la porte de projection -->
+    <div class="reel-overlay" id="reelOverlay" hidden aria-hidden="true">
+      <p class="reel-caption" id="reelCaption">La roulette tourne…</p>
+      <div class="reel-gate">
+        <span class="m-perf-2" aria-hidden="true"><i class="m-perf-2__track"></i></span>
+        <div class="reel-window is-rolling" id="reelWindow"><img id="reelImg" alt="" /></div>
+        <span class="m-perf-2" aria-hidden="true"><i class="m-perf-2__track"></i></span>
+      </div>
+    </div>
+
+    <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="false"></div>
+
+    <script src="assets/app.js"></script>
+  </body>
+</html>

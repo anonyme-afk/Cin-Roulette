@@ -1,0 +1,12 @@
+# Fichiers locaux et générés : jamais pushés
+.scratch/
+server.log
+
+# Système d'exploitation / éditeurs
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Node (outillage local éventuel)
+node_modules/
+npm-debug.log*
