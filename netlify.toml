@@ -1,0 +1,30 @@
+# Configuration Netlify pour CinéRoulette (site statique, sans build)
+# Déposer ce dossier tel quel sur Netlify : rien à compiler.
+
+[build]
+  publish = "."
+  # Aucune commande de build : le site est du HTML/CSS/JS statique.
+
+# Cache : HTML toujours frais, assets mis en cache longtemps.
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+# En-têtes de sécurité simples (le site n'a besoin que de ses API/images externes).
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Redirection de l'ancienne racine vers la page principale (Netlify sert déjà index.html).
+[[redirects]]
+  from = "/accueil"
+  to = "/"
+  status = 301

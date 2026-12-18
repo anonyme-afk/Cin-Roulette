@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# Pas de plan de site : site statique d'une page.
