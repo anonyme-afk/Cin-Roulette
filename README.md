@@ -7,6 +7,8 @@ Interface adaptée du template de cinéma **Halide** (8B, licence MIT).
 
 `HTML` · `CSS` · `JavaScript` · sans dépendance · sans build · responsive · accessible
 
+**En ligne : <https://cinroulette.netlify.app/>** · Dépôt : <https://github.com/anonyme-afk/Cin-Roulette>
+
 ---
 
 ## Sommaire
@@ -119,9 +121,15 @@ Puis ouvrez **<http://localhost:8090>**.
 
 > Le port 8080 est souvent déjà occupé : 8090 est utilisé ici par défaut. Pour changer de port, remplacez simplement `8090` par la valeur de votre choix (8081, 8000, 5500…).
 
+### Option 3 — en ligne
+
+Le site est déjà publié sur Netlify : **<https://cinroulette.netlify.app/>**.
+
+Chaque `git push` sur la branche `main` du dépôt GitHub redéploie automatiquement cette adresse (Netlify + `netlify.toml`).
+
 ### Mise en ligne
 
-Déposez le dossier tel quel sur Netlify, Vercel, GitHub Pages, Cloudflare Pages ou n'importe quel hébergement statique. Aucune configuration n'est nécessaire.
+Déposez le dossier tel quel sur Netlify, Vercel, GitHub Pages, Cloudflare Pages ou n'importe quel hébergement statique. Aucune configuration n'est nécessaire : `netlify.toml` décrit déjà le déploiement (publication à la racine, sans build).
 
 > Une connexion Internet est requise : la roulette interroge l'API Cinemeta, charge les affiches depuis Metahub et les polices depuis Google Fonts.
 
