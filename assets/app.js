@@ -110,6 +110,7 @@
   let lastFocusedBeforeModal = null;
   let activeTab = "watchlist";
   let drawingToken = 0;
+  let lastScrollY = 0;
 
   const els = {};
 
@@ -1282,6 +1283,27 @@
     document.body.classList.toggle("modal-open", locked);
   }
 
+  /* La barre se range quand on descend (elle recouvrait le contenu) et revient dès qu'on remonte. */
+  function handleNavScroll() {
+    const y = Math.max(0, window.scrollY || 0);
+    const nav = els.siteNav;
+    const down = y > lastScrollY + 4;
+    const up = y < lastScrollY - 4;
+    if (y <= 120) {
+      nav.classList.remove("is-hidden", "is-compact");
+    } else if (down) {
+      nav.classList.add("is-hidden", "is-compact");
+    } else if (up) {
+      nav.classList.remove("is-hidden");
+      nav.classList.add("is-compact");
+    }
+    lastScrollY = y;
+  }
+
+  function revealNav() {
+    els.siteNav.classList.remove("is-hidden");
+  }
+
   function getFocusable(root) {
     return [...root.querySelectorAll(
       'button:not([disabled]), [href], iframe, input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
@@ -1324,6 +1346,7 @@
 
   function openNavMenu() {
     if (!els.navMenu.hidden) return;
+    revealNav();
     els.navMenu.hidden = false;
     els.navMenuBtn.setAttribute("aria-expanded", "true");
     syncBodyLock();
@@ -1350,6 +1373,7 @@
 
   function openList(which) {
     closeNavMenu(false);
+    revealNav();
     activeTab = which === "seen" ? "seen" : "watchlist";
     renderListBody();
     openModal(els.listModal);
@@ -1495,6 +1519,7 @@
     for (const btn of els.drawButtons) {
       btn.addEventListener("click", () => {
         closeNavMenu(false);
+        revealNav();
         handleDraw();
       });
     }
@@ -1571,9 +1596,10 @@
       const btn = e.target.closest("[data-history-id]");
       if (!btn) return;
       const item = history.find((it) => it.id === btn.dataset.historyId);
-      if (!item || state.drawing) return;
-      renderResult(item);
-      revealOpening();
+      if (item && !state.drawing) {
+        renderResult(item);
+        revealOpening();
+      }
     });
 
     els.clearHistoryBtn.addEventListener("click", () => {
@@ -1625,6 +1651,19 @@
     els.navMenuClose.addEventListener("click", () => closeNavMenu(true));
     for (const link of els.navMenu.querySelectorAll("[data-nav-link]")) {
       link.addEventListener("click", () => closeNavMenu(false));
+    }
+
+    /* Barre de navigation qui s'effface au défilement vers le bas */
+    window.addEventListener("scroll", handleNavScroll, { passive: true });
+    els.siteNav = document.getElementById("site-nav");
+    els.siteNav.addEventListener("focusin", revealNav);
+    for (const link of els.siteNav.querySelectorAll('a[href^="#"], button[data-draw]')) {
+      link.addEventListener("click", () => {
+        if (link.matches('a[href^="#"]')) {
+          revealNav();
+          els.siteNav.classList.remove("is-compact");
+        }
+      });
     }
 
     /* Pied de page */

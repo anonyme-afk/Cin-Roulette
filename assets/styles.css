@@ -212,6 +212,10 @@
     .m-perf-2 { --m-perf-2-w: 14px; --m-perf-2-h: 32px; --m-perf-2-period: 54px; }
   }
 
+  /* Le menu mobile ouvert fige la page en dessous. */
+  #site-nav .nav__overlay { overscroll-behavior: contain; }
+  body.modal-open { overflow: hidden; }
+
   /* Durée de la roulette : la porte de projection se voile pendant le chargement. */
   .reel-window.is-rolling::after {
     content: "";
@@ -237,7 +241,10 @@
    -------------------------------------------------------------------------- */
 
 @layer sections {
-  #site-nav { position: fixed; z-index: 50; top: calc(var(--space-1) + var(--space-2)); left: calc(var(--space-1) + var(--space-2)); right: calc(var(--space-1) + var(--space-2)); }
+  #site-nav { position: fixed; z-index: 50; top: calc(var(--space-1) + var(--space-2)); left: calc(var(--space-1) + var(--space-2)); right: calc(var(--space-1) + var(--space-2)); transition: transform .45s cubic-bezier(.6, 0, .2, 1), opacity .3s ease; }
+  #site-nav.is-hidden { transform: translateY(calc(-100% - var(--space-1) - var(--space-2) - 12px)); opacity: 0; pointer-events: none; }
+  #site-nav .nav__bar { transition: height .3s ease, box-shadow .3s ease; }
+  #site-nav.is-compact .nav__bar { height: 54px; box-shadow: 0 14px 30px -16px rgba(0, 0, 0, .6); }
   #site-nav .nav__bar { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 36px); height: 64px; padding: 0 9px 0 18px; background: var(--color-2); color: var(--color-1); border-radius: var(--radius-2); }
   #site-nav .nav__mark { display: inline-flex; align-items: center; gap: 10px; color: var(--color-1); text-decoration: none; flex: none; }
   #site-nav .nav__mark svg { width: 40px; height: 40px; flex: none; transition: transform .8s cubic-bezier(.6, 0, .2, 1); }
