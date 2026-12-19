@@ -467,6 +467,31 @@
 }
 
 /* --------------------------------------------------------------------------
+   Questions fréquentes
+   -------------------------------------------------------------------------- */
+
+@layer sections {
+  #faq { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 18px clamp(24px, 4vw, 64px); align-items: start; padding: clamp(84px, 10vw, 150px) calc(var(--space-1) + var(--space-2)); }
+  #faq .faq__head { position: sticky; top: 16svh; display: grid; gap: 18px; }
+  #faq .faq__head .m-text-7 { color: var(--color-6); max-width: 34ch; }
+  #faq .faq__list { display: grid; gap: 10px; }
+  #faq .faq__item { padding: 0 24px; }
+  #faq .faq__item summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; cursor: pointer; list-style: none; }
+  #faq .faq__item summary::-webkit-details-marker { display: none; }
+  #faq .faq__item summary::after { content: ""; flex: none; width: 34px; height: 14px; border-radius: var(--radius-3); background: var(--color-3); transition: transform .4s cubic-bezier(.6, 0, .2, 1), background-color .3s ease; }
+  #faq .faq__item[open] summary::after { transform: rotate(90deg); background: var(--color-2); }
+  #faq .faq__item p { padding: 0 0 20px; color: var(--color-6); max-width: 62ch; }
+  @media (hover: hover) {
+    #faq .faq__item summary:hover::after { background: var(--color-2); }
+  }
+  @media (max-width: 860px) {
+    #faq { grid-template-columns: 1fr; padding-inline: 16px; }
+    #faq .faq__head { position: static; }
+    #faq .faq__item { padding: 0 18px; }
+  }
+}
+
+/* --------------------------------------------------------------------------
    Pied de page
    -------------------------------------------------------------------------- */
 

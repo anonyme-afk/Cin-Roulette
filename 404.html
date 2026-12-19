@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page introuvable · CinéRoulette</title>
+    <meta name="description" content="Cette page n'existe pas sur CinéRoulette. Revenez à l'accueil pour lancer la roulette et tirer un film au hasard." />
+    <meta name="robots" content="noindex, follow" />
+    <meta name="theme-color" content="#121214" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="stylesheet" href="assets/styles.css" />
+    <style>
+      .err { min-height: 100svh; display: grid; place-content: center; justify-items: center; gap: 20px; padding: 40px 20px; text-align: center; }
+      .err__code { font-family: var(--font-1); font-size: clamp(110px, 22vw, 260px); font-weight: 500; font-stretch: 150%; line-height: .8; letter-spacing: -.05em; color: var(--color-3); }
+      .err__title { max-width: 18ch; text-wrap: balance; }
+      .err__text { max-width: 46ch; color: var(--color-6); }
+      .err__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 6px; }
+    </style>
+  </head>
+  <body>
+    <main class="err">
+      <p class="err__code" aria-hidden="true">404</p>
+      <h1 class="m-text-3 err__title">Ce film-là n'est pas à l'affiche</h1>
+      <p class="m-text-7 err__text">
+        La page demandée n'existe pas ou a été déplacée. Retournez à la séance pour laisser la
+        roulette choisir un film ou une série.
+      </p>
+      <div class="err__actions">
+        <a class="m-btn" href="/"><span class="m-btn__label">Retour à CinéRoulette</span></a>
+        <a class="m-btn-2" href="/#criteres"><span class="m-btn-2__label">Voir les critères</span></a>
+      </div>
+    </main>
+  </body>
+</html>

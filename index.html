@@ -10,25 +10,183 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>CinéRoulette · Un film au hasard, choisi pour vous</title>
+    <title>CinéRoulette — Quel film regarder ce soir ? Tirage au sort gratuit</title>
     <meta
       name="description"
-      content="Choisissez un genre, un catalogue ou une note, puis laissez la roulette tirer au sort un film ou une série dans le catalogue public Cinemeta."
+      content="Vous ne savez pas quoi regarder ? CinéRoulette tire au sort un film ou une série dans le catalogue public Cinemeta : filtres par genre, note IMDb, année et durée. Gratuit, sans compte."
     />
+    <meta
+      name="keywords"
+      content="quel film regarder, film au hasard, roulette de films, tirage au sort film, choisir un film, film ce soir, série au hasard, que regarder ce soir, Cinemeta"
+    />
+    <meta name="author" content="CinéRoulette" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow, max-image-preview:large" />
     <meta name="generator" content="8B Templates (Halide)" />
     <meta name="theme-color" content="#121214" />
-    <meta property="og:title" content="CinéRoulette" />
-    <meta property="og:description" content="Qu'est-ce qu'on regarde ce soir ? Laissez le hasard choisir." />
+    <meta name="application-name" content="CinéRoulette" />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CinéRoulette" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:title" content="CinéRoulette — Quel film regarder ce soir ?" />
+    <meta
+      property="og:description"
+      content="Laissez la roulette tirer au sort un film ou une série selon vos genres, votre note IMDb minimale et votre durée maximale. Gratuit, sans compte."
+    />
     <meta property="og:url" content="https://cinroulette.netlify.app/" />
+    <meta property="og:image" content="https://cinroulette.netlify.app/assets/og-image.jpg" />
+    <meta property="og:image:secure_url" content="https://cinroulette.netlify.app/assets/og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Aperçu de CinéRoulette : titre du film tiré au sort, affiche et tuiles de note et d'informations" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CinéRoulette — Quel film regarder ce soir ?" />
+    <meta
+      name="twitter:description"
+      content="Un film ou une série au hasard dans le catalogue public Cinemeta, selon vos genres, votre note IMDb minimale et votre durée maximale."
+    />
+    <meta name="twitter:image" content="https://cinroulette.netlify.app/assets/og-image.jpg" />
+    <meta name="twitter:image:alt" content="Aperçu de CinéRoulette : titre du film tiré au sort, affiche et tuiles" />
     <link rel="canonical" href="https://cinroulette.netlify.app/" />
+    <link rel="alternate" hreflang="fr" href="https://cinroulette.netlify.app/" />
+    <link rel="alternate" hreflang="x-default" href="https://cinroulette.netlify.app/" />
+    <link rel="manifest" href="manifest.webmanifest" />
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16.png" />
+    <link rel="icon" href="assets/icons/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://images.metahub.space" />
     <link rel="preconnect" href="https://v3-cinemeta.strem.io" crossorigin />
     <link rel="stylesheet" href="assets/styles.css" />
+
+    <!-- Données structurées : site, application gratuite et questions fréquentes -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://cinroulette.netlify.app/#website",
+            "url": "https://cinroulette.netlify.app/",
+            "name": "CinéRoulette",
+            "alternateName": "Ciné Roulette",
+            "description": "Roulette qui tire au sort un film ou une série dans le catalogue public Cinemeta, avec filtres par genre, note IMDb, année et durée.",
+            "inLanguage": "fr-FR",
+            "publisher": { "@id": "https://cinroulette.netlify.app/#organization" }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://cinroulette.netlify.app/#organization",
+            "name": "CinéRoulette",
+            "url": "https://cinroulette.netlify.app/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://cinroulette.netlify.app/assets/icons/icon-512.png",
+              "width": 512,
+              "height": 512
+            }
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://cinroulette.netlify.app/#app",
+            "name": "CinéRoulette",
+            "url": "https://cinroulette.netlify.app/",
+            "description": "Tire au sort un film ou une série selon vos genres, votre note IMDb minimale, votre année et votre durée maximale.",
+            "applicationCategory": "EntertainmentApplication",
+            "applicationSubCategory": "Movie picker",
+            "operatingSystem": "Tout navigateur web (Windows, macOS, Linux, Android, iOS)",
+            "browserRequirements": "Nécessite JavaScript et une connexion Internet",
+            "inLanguage": "fr-FR",
+            "isAccessibleForFree": true,
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+            "image": "https://cinroulette.netlify.app/assets/og-image.jpg",
+            "screenshot": "https://cinroulette.netlify.app/docs/screenshots/02-resultat.jpg",
+            "featureList": [
+              "Tirage au sort de films et de séries",
+              "Filtres par genres multiples",
+              "Note IMDb minimale, année minimale et durée maximale",
+              "Catalogues Populaires, Nouveautés et À la une de Cinemeta",
+              "Liste À voir, Déjà vus et historique des tirages",
+              "Bandes-annonces et fiches IMDb"
+            ],
+            "publisher": { "@id": "https://cinroulette.netlify.app/#organization" }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://cinroulette.netlify.app/#faq",
+            "inLanguage": "fr-FR",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "CinéRoulette est-il gratuit ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Oui. CinéRoulette est un site indépendant, entièrement gratuit, sans compte à créer, sans publicité et sans installation : il s'utilise directement dans le navigateur."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Comment la roulette choisit-elle le film ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "La roulette interroge le catalogue public Cinemeta (l'addon de métadonnées de Stremio), garde les titres qui correspondent à vos filtres, puis en tire un au hasard. Vous pouvez relancer autant de fois que vous voulez."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Peut-on filtrer par genre, note IMDb, année ou durée ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Oui : choisissez un ou plusieurs genres, une note IMDb minimale, une année minimale et une durée maximale. Vous pouvez aussi exclure les titres déjà marqués comme vus."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "CinéRoulette propose-t-il aussi des séries ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Oui. Un sélecteur permet de passer des films aux séries ; la liste des genres s'adapte (téléréalité, talk-show, jeu…) et la durée s'entend alors par épisode."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "D'où viennent les affiches, les synopsis et les bandes-annonces ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Les fiches, synopsis, notes et identifiants de bandes-annonces proviennent du catalogue public Cinemeta ; les affiches et les fonds d'écran sont servis par Metahub. Les bandes-annonces sont lues via YouTube en mode confidentialité renforcée."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Mes listes et mes tirages sont-ils conservés ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Vos listes « À voir », « Déjà vus » et l'historique des tirages sont enregistrés uniquement dans votre navigateur (stockage local). Aucune donnée n'est envoyée sur un serveur et il n'y a ni inscription ni traceur publicitaire."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "CinéRoulette fonctionne-t-il sur mobile ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Oui, le site est responsive : il s'adapte aux téléphones, tablettes et ordinateurs, de 320 pixels de large et au-delà, et peut être ajouté à l'écran d'accueil."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
+    <noscript>
+      <p style="margin: 0; padding: 14px 18px; background: #b8a4f7; color: #121214; font-family: system-ui, sans-serif; font-size: 15px; text-align: center">
+        CinéRoulette a besoin de JavaScript pour lancer la roulette et interroger le catalogue Cinemeta. Activez-le dans votre navigateur puis rechargez la page.
+      </p>
+    </noscript>
     <svg xmlns="http://www.w3.org/2000/svg" class="sr-only" aria-hidden="true" focusable="false">
     <symbol id="i-dices" viewBox="0 0 24 24">
       <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -626,6 +784,70 @@
           </li>
         </ol>
       </section>
+
+      <!-- Questions fréquentes (contenu utile + données structurées FAQPage) -->
+      <section id="faq" data-8b-section="faq" aria-labelledby="faqTitle">
+        <div class="faq__head">
+          <h2 class="m-text-3" id="faqTitle">Questions fréquentes</h2>
+          <p class="m-text-7">
+            Tout ce qu'il faut savoir avant de laisser la roulette choisir votre prochaine séance.
+          </p>
+        </div>
+        <div class="faq__list">
+          <details class="m-surface-3 faq__item" open>
+            <summary class="m-text-4">CinéRoulette est-il gratuit ?</summary>
+            <p class="m-text">
+              Oui. CinéRoulette est un site indépendant, entièrement gratuit, sans compte à créer, sans
+              publicité et sans installation : il s'utilise directement dans le navigateur.
+            </p>
+          </details>
+          <details class="m-surface-3 faq__item">
+            <summary class="m-text-4">Comment la roulette choisit-elle le film ?</summary>
+            <p class="m-text">
+              La roulette interroge le catalogue public Cinemeta (l'addon de métadonnées de Stremio),
+              garde les titres qui correspondent à vos filtres, puis en tire un au hasard. Vous pouvez
+              relancer autant de fois que vous voulez.
+            </p>
+          </details>
+          <details class="m-surface-3 faq__item">
+            <summary class="m-text-4">Peut-on filtrer par genre, note IMDb, année ou durée ?</summary>
+            <p class="m-text">
+              Oui : choisissez un ou plusieurs genres, une note IMDb minimale, une année minimale et une
+              durée maximale. Vous pouvez aussi exclure les titres déjà marqués comme vus.
+            </p>
+          </details>
+          <details class="m-surface-3 faq__item">
+            <summary class="m-text-4">CinéRoulette propose-t-il aussi des séries ?</summary>
+            <p class="m-text">
+              Oui. Un sélecteur permet de passer des films aux séries ; la liste des genres s'adapte
+              (téléréalité, talk-show, jeu…) et la durée s'entend alors par épisode.
+            </p>
+          </details>
+          <details class="m-surface-3 faq__item">
+            <summary class="m-text-4">D'où viennent les affiches, les synopsis et les bandes-annonces ?</summary>
+            <p class="m-text">
+              Les fiches, synopsis, notes et identifiants de bandes-annonces proviennent du catalogue
+              public Cinemeta ; les affiches et les fonds d'écran sont servis par Metahub. Les
+              bandes-annonces sont lues via YouTube en mode confidentialité renforcée.
+            </p>
+          </details>
+          <details class="m-surface-3 faq__item">
+            <summary class="m-text-4">Mes listes et mes tirages sont-ils conservés ?</summary>
+            <p class="m-text">
+              Vos listes « À voir », « Déjà vus » et l'historique des tirages sont enregistrés uniquement
+              dans votre navigateur (stockage local). Aucune donnée n'est envoyée sur un serveur et il n'y
+              a ni inscription ni traceur publicitaire.
+            </p>
+          </details>
+          <details class="m-surface-3 faq__item">
+            <summary class="m-text-4">CinéRoulette fonctionne-t-il sur mobile ?</summary>
+            <p class="m-text">
+              Oui, le site est responsive : il s'adapte aux téléphones, tablettes et ordinateurs, de 320
+              pixels de large et au-delà, et peut être ajouté à l'écran d'accueil.
+            </p>
+          </details>
+        </div>
+      </section>
     </main>
 
     <footer id="footer" data-8b-section="footer">
@@ -635,6 +857,7 @@
           <a class="m-link-2" href="#opening">La séance</a>
           <a class="m-link-2" href="#criteres">Vos critères</a>
           <a class="m-link-2" href="#tirages">Tirages</a>
+          <a class="m-link-2" href="#faq">FAQ</a>
           <button class="m-link-2" type="button" data-open-list="watchlist">Ma liste</button>
           <button class="m-link-2" type="button" data-open-list="seen">Déjà vus</button>
         </nav>

@@ -832,7 +832,7 @@
     els.criteresPoster.removeAttribute("src");
     els.criteresPh.hidden = false;
 
-    document.title = "CinéRoulette · Un film au hasard, choisi pour vous";
+    document.title = "CinéRoulette — Quel film regarder ce soir ? Tirage au sort gratuit";
   }
 
   function renderLoading(hadResult) {

@@ -23,6 +23,7 @@ Interface adaptée du template de cinéma **Halide** (8B, licence MIT).
 - [Structure du projet](#structure-du-projet)
 - [Design : le template Halide](#design--le-template-halide)
 - [Personnalisation](#personnalisation)
+- [Référencement (Google)](#référencement-google)
 - [Accessibilité et raccourcis](#accessibilité-et-raccourcis)
 - [Compatibilité et limites](#compatibilité-et-limites)
 - [Crédits et licences](#crédits-et-licences)
@@ -185,11 +186,23 @@ Images :
 
 ```
 .
-├── index.html                  Page unique : structure, sprite d'icônes SVG, textes
+├── index.html                  Page unique : structure, sprite d'icônes SVG, textes, JSON-LD
+├── 404.html                    Page « introuvable » servie automatiquement par Netlify
+├── robots.txt                  Autorisations d'exploration + adresse du sitemap
+├── sitemap.xml                 Plan du site (page d'accueil + image de partage)
+├── manifest.webmanifest        Manifest PWA : nom, icônes, couleurs, mode plein écran
+├── netlify.toml                Déploiement Netlify : publication, cache, en-têtes, redirection
 ├── assets/
 │   ├── styles.css              Design Halide adapté : tokens, atomes m-*, sections, responsive
 │   ├── app.js                  Logique : Cinemeta, filtres, tirage, listes, modales, historique
-│   └── favicon.svg             Étoile lavande sur fond nuit
+│   ├── favicon.svg             Étoile lavande sur fond nuit (vectoriel)
+│   ├── og-image.jpg            Image de partage 1200 × 630 (Open Graph, Twitter, Google)
+│   └── icons/
+│       ├── favicon.ico         Favicon multi-tailles (16, 32, 48)
+│       ├── favicon-16.png / favicon-32.png
+│       ├── apple-touch-icon.png  180 × 180 (écran d'accueil iOS)
+│       ├── icon-192.png / icon-512.png  Icônes PWA
+│       └── icon-maskable-512.png  Icône maskable Android
 ├── docs/
 │   └── screenshots/            10 captures d'écran utilisées par ce README
 │       ├── 01-accueil.jpg
@@ -266,6 +279,45 @@ Tout est regroupé en haut de `assets/styles.css` et `assets/app.js`.
 
 ---
 
+## Référencement (Google)
+
+Tout ce que les robots de Google attendent pour indexer et proposer le site est en place.
+
+### Fichiers et balises fournis
+
+| Élément | Rôle |
+| --- | --- |
+| `robots.txt` | Autorise tous les robots (`Allow: /`) et pointe vers le sitemap |
+| `sitemap.xml` | Plan du site avec `lastmod`, priorité et image de partage |
+| `index.html` — `<title>` | « CinéRoulette — Quel film regarder ce soir ? Tirage au sort gratuit » |
+| `<meta name="description">` | Description riche en mots-clés (film au hasard, genre, note IMDb, gratuit) |
+| `<meta name="robots">` | `index, follow, max-image-preview:large, max-snippet:-1` |
+| `<link rel="canonical">` | Adresse officielle `https://cinroulette.netlify.app/` |
+| `hreflang` | `fr` et `x-default` |
+| Open Graph | `og:title`, `og:description`, `og:image` 1200 × 630, `og:locale`, `og:site_name` |
+| Twitter Card | `summary_large_image` avec image et texte alternatif |
+| JSON-LD (schema.org) | `WebSite`, `Organization`, `WebApplication` (gratuite, `Offer` à 0 €) et `FAQPage` (7 questions) |
+| Section FAQ visible | 7 questions/réponses en `<details>` : contenu texte indexable, aligné sur le JSON-LD |
+| Favicons et manifest | `favicon.ico`, PNG 16/32, `apple-touch-icon`, icônes 192/512/maskable, `manifest.webmanifest` |
+| `404.html` | Page d'erreur personnalisée servie par Netlify (`noindex, follow`) |
+| `<noscript>` | Message lisible sans JavaScript |
+| En-têtes Netlify | Cache, types MIME du sitemap/manifest, `X-Content-Type-Options`, `Referrer-Policy` |
+
+### Après le déploiement : déclarer le site à Google (2 minutes)
+
+1. Ouvrez **<https://search.google.com/search-console>** et connectez-vous avec votre compte Google.
+2. Cliquez sur **Ajouter une propriété** → choisissez **Préfixe d'URL** → saisissez `https://cinroulette.netlify.app/` → **Continuer**.
+3. Validation : le plus simple est **Balise HTML**. Google affiche une ligne du type `<meta name="google-site-verification" content="…" />`. Copiez-la (ou juste la valeur) et demandez-moi de l'ajouter dans `index.html` : je la pousse, Netlify redéploie, puis cliquez sur **Vérifier**.
+   - Alternative sans code : **DNS** → Netlify → **Domain management** → **DNS** → ajoutez l'enregistrement TXT fourni par Google.
+4. Dans la Search Console, menu **Indexation → Sitemaps** → saisissez `sitemap.xml` → **Envoyer**.
+5. Menu **Indexation → Pages** : après quelques heures à quelques jours, l'adresse passe en « Indexée ».
+6. Pour demander l'indexation tout de suite : **Inspection de l'URL** → collez `https://cinroulette.netlify.app/` → **Demander une indexation**.
+7. Recommandé : dans **Paramètres → Crawl → robots.txt**, vérifiez que Google lit bien le fichier.
+
+> Google met généralement de quelques heures à quelques semaines pour proposer un nouveau site. Les données structurées `FAQPage` et `WebApplication` peuvent afficher des résultats enrichis. Pour suivre les performances : **Performances → Résultats de recherche** (requêtes, clics, impressions).
+
+---
+
 ## Accessibilité et raccourcis
 
 - **Clavier** : groupes radio (Films/Séries, catalogues) parcourables aux flèches ; piège de focus dans les modales et le menu ; `Échap` ferme modale ou menu ; `R` relance un tirage (hors champs de saisie).
@@ -295,7 +347,7 @@ Tout est regroupé en haut de `assets/styles.css` et `assets/app.js`.
 - **Icônes** : [Lucide](https://lucide.dev), licence ISC (SVG intégrés dans `index.html`).
 - **Polices** : TikTok Sans et Host Grotesk via Google Fonts (SIL Open Font License).
 - **Bandes-annonces** : intégration YouTube nocookie à partir des identifiants fournis par Cinemeta.
-- **Captures d'écran** : réalisées sur le site, avec des affiches et fonds fournis par Cinemeta / Metahub.
+- **Captures d'écran et image de partage (`assets/og-image.jpg`)** : réalisées sur le site, avec des affiches et fonds fournis par Cinemeta / Metahub.
 
 Site indépendant, sans affiliation avec Stremio, IMDb ou YouTube.
 

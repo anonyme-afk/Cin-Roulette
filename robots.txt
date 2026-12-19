@@ -1,4 +1,9 @@
+# robots.txt — CinéRoulette
+# Autorise l'exploration de tout le site par les moteurs de recherche.
+
 User-agent: *
 Allow: /
+Disallow: /netlify.toml
 
-# Pas de plan de site : site statique d'une page.
+# Plan du site
+Sitemap: https://cinroulette.netlify.app/sitemap.xml
