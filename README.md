@@ -132,7 +132,7 @@ Chaque `git push` sur la branche `main` du dépôt GitHub redéploie automatique
 
 Déposez le dossier tel quel sur Netlify, Vercel, GitHub Pages, Cloudflare Pages ou n'importe quel hébergement statique. Aucune configuration n'est nécessaire : `netlify.toml` décrit déjà le déploiement (publication à la racine, sans build).
 
-> Une connexion Internet est requise : la roulette interroge l'API Cinemeta, charge les affiches depuis Metahub et les polices depuis Google Fonts.
+> Une connexion Internet est requise : la roulette interroge l'API Cinemeta et charge les affiches depuis Metahub. Les polices, elles, sont auto-hébergées dans `assets/fonts/` : aucun appel à Google Fonts au chargement.
 
 ---
 
@@ -191,15 +191,19 @@ Images :
 ├── robots.txt                  Autorisations d'exploration + adresse du sitemap
 ├── sitemap.xml                 Plan du site (page d'accueil + image de partage)
 ├── manifest.webmanifest        Manifest PWA : nom, icônes, couleurs, mode plein écran
+├── favicon.ico                 Copie à la racine (emplacement que Google explore en priorité)
 ├── netlify.toml                Déploiement Netlify : publication, cache, en-têtes, redirection
 ├── assets/
 │   ├── styles.css              Design Halide adapté : tokens, atomes m-*, sections, responsive
 │   ├── app.js                  Logique : Cinemeta, filtres, tirage, listes, modales, historique
 │   ├── favicon.svg             Étoile lavande sur fond nuit (vectoriel)
 │   ├── og-image.jpg            Image de partage 1200 × 630 (Open Graph, Twitter, Google)
+│   ├── fonts/                  Polices auto-hébergées (WOFF2, sous-ensembles latin et latin-ext)
+│   │   ├── tiktok-sans-latin.woff2 / tiktok-sans-latin-ext.woff2
+│   │   └── host-grotesk-latin.woff2 / host-grotesk-latin-ext.woff2
 │   └── icons/
 │       ├── favicon.ico         Favicon multi-tailles (16, 32, 48)
-│       ├── favicon-16.png / favicon-32.png
+│       ├── favicon-16.png / favicon-32.png / favicon-48.png
 │       ├── apple-touch-icon.png  180 × 180 (écran d'accueil iOS)
 │       ├── icon-192.png / icon-512.png  Icônes PWA
 │       └── icon-maskable-512.png  Icône maskable Android
@@ -298,10 +302,16 @@ Tout ce que les robots de Google attendent pour indexer et proposer le site est 
 | Twitter Card | `summary_large_image` avec image et texte alternatif |
 | JSON-LD (schema.org) | `WebSite`, `Organization`, `WebApplication` (gratuite, `Offer` à 0 €) et `FAQPage` (7 questions) |
 | Section FAQ visible | 7 questions/réponses en `<details>` : contenu texte indexable, aligné sur le JSON-LD |
-| Favicons et manifest | `favicon.ico`, PNG 16/32, `apple-touch-icon`, icônes 192/512/maskable, `manifest.webmanifest` |
+| Favicons et manifest | `/favicon.ico` à la racine, PNG 16/32/48, SVG, `apple-touch-icon`, icônes 192/512/maskable, `manifest.webmanifest` |
+| Polices auto-hébergées | TikTok Sans et Host Grotesk en WOFF2 local + `preload` des deux fichiers latins : plus de flash de police ni de requête vers Google Fonts |
 | `404.html` | Page d'erreur personnalisée servie par Netlify (`noindex, follow`) |
 | `<noscript>` | Message lisible sans JavaScript |
 | En-têtes Netlify | Cache, types MIME du sitemap/manifest, `X-Content-Type-Options`, `Referrer-Policy` |
+
+### Nom affiché et favicon dans les résultats Google
+
+- **Favicon** : Google l'affiche après avoir réexploré la page d'accueil. Le site expose désormais `/favicon.ico` à la racine, un PNG 48 × 48 et un SVG. Pour accélérer : Search Console → **Inspection de l'URL** → `https://cinroulette.netlify.app/` → **Demander une indexation** (une fois le quota du jour revenu). Comptez quelques jours.
+- **Nom du site** : sur une adresse gratuite en `*.netlify.app`, Google affiche souvent « Netlify » (le domaine parent) au lieu de « CinéRoulette ». Les signaux sont pourtant en place (`WebSite.name` en JSON-LD, `og:site_name`, `application-name`). Pour reprendre la main de façon fiable, la seule solution est un **nom de domaine personnalisé** (par exemple `cinroulette.fr`, quelques euros par an) : Netlify → **Domain management** → **Add a domain**, puis rediriger `cinroulette.netlify.app` vers ce domaine et mettre à jour `canonical`, `og:url`, `sitemap.xml` et `robots.txt`.
 
 ### Après le déploiement : déclarer le site à Google (2 minutes)
 
@@ -345,7 +355,7 @@ Tout ce que les robots de Google attendent pour indexer et proposer le site est 
 - **Données et métadonnées** : addon public [Cinemeta](https://v3-cinemeta.strem.io/manifest.json) (Stremio).
 - **Affiches et fonds** : Metahub (`images.metahub.space`).
 - **Icônes** : [Lucide](https://lucide.dev), licence ISC (SVG intégrés dans `index.html`).
-- **Polices** : TikTok Sans et Host Grotesk via Google Fonts (SIL Open Font License).
+- **Polices** : TikTok Sans et Host Grotesk (Google Fonts, SIL Open Font License), auto-hébergées dans `assets/fonts/`.
 - **Bandes-annonces** : intégration YouTube nocookie à partir des identifiants fournis par Cinemeta.
 - **Captures d'écran et image de partage (`assets/og-image.jpg`)** : réalisées sur le site, avec des affiches et fonds fournis par Cinemeta / Metahub.
 
